@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
   output: process.env.VERCEL ? undefined : "standalone",
   agentRules: false,
   serverExternalPackages: ["formidable", "sharp"],
+  experimental: {
+    agentUpgrade: "security",
+  },
 };
 
 export default withWorkflow(withNextIntl(nextConfig));
